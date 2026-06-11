@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+    <script src="/_sdk/telemetry_sdk.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="DS Engineers - Precision Fabrication &amp; Engineering Solutions Since 1977. Heavy Fabrication, Precision Engineering, Aluminium Fabrication.">
+    <meta property="og:title" content="DS Engineers - Precision Fabrication Since 1977">
+    <meta property="og:description"
+        content="Delivering Heavy Fabrication, Precision Engineering, and Industrial Manufacturing Solutions Across Industries.">
+    <title>DS Engineers - Precision Fabrication &amp; Engineering Since 1977</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="/_sdk/data_sdk.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { 50: '#f0f4f8', 100: '#d9e2ec', 200: '#bcccdc', 300: '#9fb3c8', 400: '#627d98', 500: '#334e68', 600: '#243b53', 700: '#102a43', 800: '#0a1f33', 900: '#061724' },
+                        steel: { 50: '#f7f8fa', 100: '#e8ebed', 200: '#d1d5db', 300: '#9ca3af', 400: '#6b7280', 500: '#4b5563', 600: '#374151', 700: '#1f2937' },
+                        amber: { 400: '#f59e0b', 500: '#d97706', 600: '#b45309' }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .app-root {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 12px rgba(217, 119, 6, 0);
+            }
+        }
+
+        .anim-fade-up {
+            animation: fadeUp 0.7s ease forwards;
+            opacity: 0;
+        }
+
+        .anim-slide-in {
+            animation: slideIn 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .anim-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .anim-pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-5 {
+            animation-delay: 0.5s;
+        }
+
+        .delay-6 {
+            animation-delay: 0.6s;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #061724 0%, #102a43 40%, #1a3a5c 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 30%, rgba(217, 119, 6, 0.08) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(51, 78, 104, 0.3) 0%, transparent 50%);
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-card {
+            transition: all 0.3s ease;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d97706;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .logo-scroll {
+            display: flex;
+            animation: scroll 25s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .process-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #d97706, #334e68);
+            z-index: 0;
+        }
+
+        .chat-bubble {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+        }
+
+        .sticky-quote {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 1000;
+        }
+
+        .section-visible .anim-fade-up {
+            animation: fadeUp 0.7s ease forwards;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tab-active {
+            border-bottom: 3px solid #d97706;
+            color: #d97706;
+        }
+    </style>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body class="h-full bg-white text-steel-700">
+    <div class="app-root" id="app"><!-- Navigation -->
+        <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 lg:h-20">
+                    <div class="flex items-center gap-2">
+                        <div class="w-10 h-10 bg-amber-500 rounded-lg flex items-center justify-center"><span
+                                class="text-white font-bold text-lg font-mono">DS</span>
+                        </div>
+                        <div><span class="text-white font-bold text-lg">DS Engineers</span> <span
+                                class="hidden sm:block text-white/60 text-xs">Since 1977</span>
+                        </div>
+                    </div>
+                    <div class="hidden lg:flex items-center gap-8"><a href="#home"
+                            class="nav-link text-white/80 hover:text-white text-sm font-medium">Home</a> <a
+                            href="#about" class="nav-link text-white/80 hover:text-white text-sm font-medium">About</a>
+                        <a href="#services"
+                            class="nav-link text-white/80 hover:text-white text-sm font-medium">Services</a> <a
+                            href="#process"
+                            class="nav-link text-white/80 hover:text-white text-sm font-medium">Process</a> <a
+                            href="#industries"
+                            class="nav-link text-white/80 hover:text-white text-sm font-medium">Industries</a> <a
+                            href="#clients"
+                            class="nav-link text-white/80 hover:text-white text-sm font-medium">Clients</a> <a
+                            href="#contact"
+                            class="nav-link text-white/80 hover:text-white text-sm font-medium">Contact</a>
+                    </div>
+                    <div class="flex items-center gap-3"><button onclick="openQuoteModal()"
+                            class="hidden sm:inline-flex bg-amber-500 hover:bg-amber-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all">
+                            Request Quote </button> <button onclick="toggleMobileMenu()"
+                            class="lg:hidden text-white p-2"> <i data-lucide="menu" class="w-6 h-6"></i> </button>
+                    </div>
+                </div>
+            </div><!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-navy-800/95 backdrop-blur-lg border-t border-white/10">
+                <div class="px-4 py-4 space-y-2"><a href="#home" onclick="closeMobileMenu()"
+                        class="block py-2 text-white/80 hover:text-amber-400">Home</a> <a href="#about"
+                        onclick="closeMobileMenu()" class="block py-2 text-white/80 hover:text-amber-400">About</a> <a
+                        href="#services" onclick="closeMobileMenu()"
+                        class="block py-2 text-white/80 hover:text-amber-400">Services</a> <a href="#process"
+                        onclick="closeMobileMenu()" class="block py-2 text-white/80 hover:text-amber-400">Process</a> <a
+                        href="#industries" onclick="closeMobileMenu()"
+                        class="block py-2 text-white/80 hover:text-amber-400">Industries</a> <a href="#clients"
+                        onclick="closeMobileMenu()" class="block py-2 text-white/80 hover:text-amber-400">Clients</a> <a
+                        href="#contact" onclick="closeMobileMenu()"
+                        class="block py-2 text-white/80 hover:text-amber-400">Contact</a> <button
+                        onclick="openQuoteModal();closeMobileMenu()"
+                        class="w-full bg-amber-500 text-white py-3 rounded-lg font-semibold mt-3">Request Quote</button>
+                </div>
+            </div>
+        </nav><!-- Hero Section -->
+        <section id="home" class="hero-bg min-h-[600px] flex items-center relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 lg:py-40 relative z-10 w-full">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div
+                            class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 mb-6 anim-fade-up">
+                            <span class="w-2 h-2 bg-amber-400 rounded-full"></span> <span
+                                class="text-white/70 text-sm">Established 1977 • 47+ Years of Excellence</span>
+                        </div>
+                        <h1 id="hero-headline"
+                            class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight anim-fade-up delay-1">
+                            Precision Fabrication &amp; Engineering Solutions Since 1977</h1>
+                        <p id="hero-subheadline"
+                            class="mt-6 text-lg text-white/70 leading-relaxed max-w-xl anim-fade-up delay-2">Delivering
+                            Heavy Fabrication, Precision Engineering, Aluminium Fabrication and Industrial Manufacturing
+                            Solutions Across Industries.</p>
+                        <div class="mt-8 flex flex-wrap gap-4 anim-fade-up delay-3"><button onclick="openQuoteModal()"
+                                class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-3.5 rounded-lg font-semibold transition-all shadow-lg shadow-amber-500/20 hover:shadow-amber-500/40">
+                                Request a Quote </button> <button onclick="scrollTo('#contact')"
+                                class="border border-white/20 hover:border-white/40 text-white px-8 py-3.5 rounded-lg font-semibold transition-all hover:bg-white/5">
+                                Talk to an Expert </button>
+                        </div>
+                        <div class="mt-12 flex items-center gap-8 anim-fade-up delay-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-amber-400 font-mono counter" data-target="47">
+                                    0
+                                </div>
+                                <div class="text-xs text-white/50 mt-1">
+                                    Years Experience
+                                </div>
+                            </div>
+                            <div class="w-px h-10 bg-white/10"></div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-amber-400 font-mono counter" data-target="500">
+                                    0
+                                </div>
+                                <div class="text-xs text-white/50 mt-1">
+                                    Projects Delivered
+                                </div>
+                            </div>
+                            <div class="w-px h-10 bg-white/10"></div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-amber-400 font-mono counter" data-target="50">
+                                    0
+                                </div>
+                                <div class="text-xs text-white/50 mt-1">
+                                    Major Clients
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden lg:block">
+                        <div class="relative">
+                            <div class="glass-card rounded-2xl p-8 anim-float">
+                                <svg viewbox="0 0 300 250" class="w-full">
+                                    <defs>
+                                        <lineargradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#d97706;stop-opacity:0.8" />
+                                            <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:0.3" />
+                                        </lineargradient>
+                                    </defs>
+                                    <rect x="40" y="80" width="80" height="140" rx="4" fill="url(#g1)" opacity="0.6" />
+                                    <rect x="140" y="50" width="60" height="170" rx="4" fill="url(#g1)" opacity="0.8" />
+                                    <rect x="220" y="100" width="50" height="120" rx="4" fill="url(#g1)"
+                                        opacity="0.5" />
+                                    <circle cx="80" cy="60" r="20" fill="none" stroke="#d97706" stroke-width="2"
+                                        opacity="0.5" />
+                                    <path d="M20 200 Q80 160 150 180 T280 150" fill="none" stroke="#f59e0b"
+                                        stroke-width="2" opacity="0.6" /> <text x="150" y="240" text-anchor="middle"
+                                        fill="white" opacity="0.4" font-size="11" font-family="Space Mono">
+                                        FABRICATION EXCELLENCE
+                                    </text>
+                                </svg>
+                            </div>
+                            <div class="absolute -bottom-4 -left-4 glass-card rounded-xl p-4 anim-fade-up delay-5">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 bg-green-500/20 rounded-full flex items-center justify-center">
+                                        <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-white text-xs font-semibold">
+                                            ISO Certified
+                                        </div>
+                                        <div class="text-white/50 text-[10px]">
+                                            Quality Assured
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Why Choose Us -->
+        <section class="py-20 lg:py-28 bg-steel-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16"><span
+                        class="text-amber-500 font-semibold text-sm uppercase tracking-wider">Why DS Engineers</span>
+                    <h2 class="mt-3 text-3xl lg:text-4xl font-bold text-navy-700">Built on Trust, Driven by Precision
+                    </h2>
+                    <p id="company-tagline" class="mt-4 text-steel-400 max-w-2xl mx-auto">Four decades of engineering
+                        excellence, serving industries worldwide with unmatched fabrication capabilities.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="service-card bg-white rounded-xl p-7 border border-steel-100 hover:border-amber-200">
+                        <div class="w-12 h-12 bg-amber-50 rounded-lg flex items-center justify-center mb-4">
+                            <i data-lucide="users" class="w-6 h-6 text-amber-600"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-700 text-lg">Experienced Team</h3>
+                        <p class="mt-2 text-steel-400 text-sm">Skilled engineers and technicians with decades of
+                            industrial fabrication experience.</p>
+                    </div>
+                    <div class="service-card bg-white rounded-xl p-7 border border-steel-100 hover:border-amber-200">
+                        <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-navy-500"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-700 text-lg">Quality Assurance</h3>
+                        <p class="mt-2 text-steel-400 text-sm">ISO certified processes ensuring every product meets
+                            international quality standards.</p>
+                    </div>
+                    <div class="service-card bg-white rounded-xl p-7 border border-steel-100 hover:border-amber-200">
+                        <div class="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center mb-4">
+                            <i data-lucide="settings" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-700 text-lg">Modern Equipment</h3>
+                        <p class="mt-2 text-steel-400 text-sm">State-of-the-art CNC machines, welding stations, and
+                            fabrication tools.</p>
+                    </div>
+                    <div class="service-card bg-white rounded-xl p-7 border border-steel-100 hover:border-amber-200">
+                        <div class="w-12 h-12 bg-purple-50 rounded-lg flex items-center justify-center mb-4">
+                            <i data-lucide="clock" class="w-6 h-6 text-purple-600"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-700 text-lg">On-Time Delivery</h3>
+                        <p class="mt-2 text-steel-400 text-sm">Committed project timelines with efficient production
+                            management systems.</p>
+                    </div>
+                    <div class="service-card bg-white rounded-xl p-7 border border-steel-100 hover:border-amber-200">
+                        <div class="w-12 h-12 bg-orange-50 rounded-lg flex items-center justify-center mb-4">
+                            <i data-lucide="wrench" class="w-6 h-6 text-orange-600"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-700 text-lg">Custom Manufacturing</h3>
+                        <p class="mt-2 text-steel-400 text-sm">Tailored solutions for unique industrial requirements and
+                            specifications.</p>
+                    </div>
+                    <div class="service-card bg-white rounded-xl p-7 border border-steel-100 hover:border-amber-200">
+                        <div class="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center mb-4">
+                            <i data-lucide="heart" class="w-6 h-6 text-red-500"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-700 text-lg">Client-Centric</h3>
+                        <p class="mt-2 text-steel-400 text-sm">Dedicated support from consultation to post-delivery with
+                            focus on long-term relationships.</p>
+                    </div>
+                </div>
+            </div>
+        </section><!-- About Section -->
+        <section id="about" class="py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div><span class="text-amber-500 font-semibold text-sm uppercase tracking-wider">Our Story</span>
+                        <h2 class="mt-3 text-3xl lg:text-4xl font-bold text-navy-700">Engineering Excellence Since 1977
+                        </h2>
+                        <p class="mt-6 text-steel-400 leading-relaxed">DS Engineers was founded in 1977 with a vision to
+                            deliver world-class fabrication and engineering solutions. Over four decades, we've grown
+                            from a small workshop to a comprehensive manufacturing facility serving aviation, sugar,
+                            cement, chemical, and infrastructure industries.</p>
+                        <p class="mt-4 text-steel-400 leading-relaxed">Our commitment to quality, safety, and innovation
+                            has earned us the trust of leading industrial organizations both domestically and
+                            internationally.</p>
+                        <div class="mt-8 grid grid-cols-2 gap-4">
+                            <div class="bg-navy-700 rounded-xl p-5 text-center">
+                                <div class="text-2xl font-bold text-amber-400 font-mono">
+                                    1977
+                                </div>
+                                <div class="text-white/70 text-sm mt-1">
+                                    Established
+                                </div>
+                            </div>
+                            <div class="bg-navy-700 rounded-xl p-5 text-center">
+                                <div class="text-2xl font-bold text-amber-400 font-mono">
+                                    ISO
+                                </div>
+                                <div class="text-white/70 text-sm mt-1">
+                                    Certified
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div><!-- Timeline -->
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-4 h-4 bg-amber-500 rounded-full"></div>
+                                    <div class="w-0.5 h-full bg-amber-200"></div>
+                                </div>
+                                <div class="pb-6">
+                                    <div class="text-sm font-mono text-amber-600">
+                                        1977
+                                    </div>
+                                    <h4 class="font-bold text-navy-700">Foundation</h4>
+                                    <p class="text-sm text-steel-400 mt-1">DS Engineers established as a fabrication
+                                        workshop with a vision for industrial excellence.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-4 h-4 bg-amber-500 rounded-full"></div>
+                                    <div class="w-0.5 h-full bg-amber-200"></div>
+                                </div>
+                                <div class="pb-6">
+                                    <div class="text-sm font-mono text-amber-600">
+                                        1990s
+                                    </div>
+                                    <h4 class="font-bold text-navy-700">Expansion</h4>
+                                    <p class="text-sm text-steel-400 mt-1">Expanded capabilities to include precision
+                                        fabrication and aluminium work. Major industrial clients onboarded.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-4 h-4 bg-amber-500 rounded-full"></div>
+                                    <div class="w-0.5 h-full bg-amber-200"></div>
+                                </div>
+                                <div class="pb-6">
+                                    <div class="text-sm font-mono text-amber-600">
+                                        2000s
+                                    </div>
+                                    <h4 class="font-bold text-navy-700">ISO Certification</h4>
+                                    <p class="text-sm text-steel-400 mt-1">Achieved ISO certification and expanded to
+                                        serve international markets.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-4 h-4 bg-amber-500 rounded-full"></div>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-mono text-amber-600">
+                                        Present
+                                    </div>
+                                    <h4 class="font-bold text-navy-700">Industry Leader</h4>
+                                    <p class="text-sm text-steel-400 mt-1">Full-service fabrication partner with
+                                        advanced infrastructure and global client base.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Services Section -->
+        <section id="services" class="py-20 lg:py-28 bg-navy-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16"><span
+                        class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Our Services</span>
+                    <h2 class="mt-3 text-3xl lg:text-4xl font-bold text-white">Comprehensive Fabrication Solutions</h2>
+                    <p class="mt-4 text-white/50 max-w-2xl mx-auto">From heavy structural work to precision components,
+                        we deliver end-to-end manufacturing excellence.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="service-card bg-white/5 border border-white/10 rounded-xl p-7 hover:bg-white/10 group cursor-pointer"
+                        onclick="openQuoteModal()">
+                        <div
+                            class="w-14 h-14 bg-amber-500/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-amber-500/20 transition">
+                            <i data-lucide="hammer" class="w-7 h-7 text-amber-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg">Heavy Fabrication</h3>
+                        <p class="mt-3 text-white/50 text-sm leading-relaxed">Large-scale structural fabrication for
+                            industrial plants, power stations, and infrastructure projects.</p>
+                        <div class="mt-4 flex flex-wrap gap-2"><span
+                                class="text-xs bg-white/5 text-white/60 px-2 py-1 rounded">Structural Steel</span> <span
+                                class="text-xs bg-white/5 text-white/60 px-2 py-1 rounded">Pressure Vessels</span>
+                        </div>
+                        <div
+                            class="mt-5 text-amber-400 text-sm font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
+                            Get Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="service-card bg-white/5 border border-white/10 rounded-xl p-7 hover:bg-white/10 group cursor-pointer"
+                        onclick="openQuoteModal()">
+                        <div
+                            class="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-blue-500/20 transition">
+                            <i data-lucide="crosshair" class="w-7 h-7 text-blue-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg">Precision Fabrication</h3>
+                        <p class="mt-3 text-white/50 text-sm leading-relaxed">High-tolerance machining and fabrication
+                            for critical components requiring exact specifications.</p>
+                        <div class="mt-4 flex flex-wrap gap-2"><span
+                                class="text-xs bg-white/5 text-white/60 px-2 py-1 rounded">CNC Machining</span> <span
+                                class="text-xs bg-white/5 text-white/60 px-2 py-1 rounded">Tight Tolerances</span>
+                        </div>
+                        <div
+                            class="mt-5 text-amber-400 text-sm font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
+                            Get Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="service-card bg-white/5 border border-white/10 rounded-xl p-7 hover:bg-white/10 group cursor-pointer"
+                        onclick="openQuoteModal()">
+                        <div
+                            class="w-14 h-14 bg-green-500/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-green-500/20 transition">
+                            <i data-lucide="layers" class="w-7 h-7 text-green-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg">Aluminium Fabrication</h3>
+                        <p class="mt-3 text-white/50 text-sm leading-relaxed">Specialized aluminium welding, forming,
+                            and fabrication for lightweight industrial applications.</p>
+                        <div class="mt-4 flex flex-wrap gap-2"><span
+                                class="text-xs bg-white/5 text-white/60 px-2 py-1 rounded">TIG Welding</span> <span
+                                class="text-xs bg-white/5 text-white/60 px-2 py-1 rounded">Sheet Metal</span>
+                        </div>
+                        <div
+                            class="mt-5 text-amber-400 text-sm font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
+                            Get Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="service-card bg-white/5 border border-white/10 rounded-xl p-7 hover:bg-white/10 group cursor-pointer"
+                        onclick="openQuoteModal()">
+                        <div
+                            class="w-14 h-14 bg-purple-500/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-purple-500/20 transition">
+                            <i data-lucide="building" class="w-7 h-7 text-purple-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg">Structural Fabrication</h3>
+                        <p class="mt-3 text-white/50 text-sm leading-relaxed">Steel structures, platforms, walkways, and
+                            support systems for industrial facilities.</p>
+                        <div class="mt-4 flex flex-wrap gap-2"><span
+                                class="text-xs bg-white/5 text-white/60 px-2 py-1 rounded">Platforms</span> <span
+                                class="text-xs bg-white/5 text-white/60 px-2 py-1 rounded">Walkways</span>
+                        </div>
+                        <div
+                            class="mt-5 text-amber-400 text-sm font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
+                            Get Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="service-card bg-white/5 border border-white/10 rounded-xl p-7 hover:bg-white/10 group cursor-pointer"
+                        onclick="openQuoteModal()">
+                        <div
+                            class="w-14 h-14 bg-red-500/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-red-500/20 transition">
+                            <i data-lucide="hard-hat" class="w-7 h-7 text-red-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg">Erection Services</h3>
+                        <p class="mt-3 text-white/50 text-sm leading-relaxed">On-site erection, installation, and
+                            commissioning of fabricated structures and equipment.</p>
+                        <div class="mt-4 flex flex-wrap gap-2"><span
+                                class="text-xs bg-white/5 text-white/60 px-2 py-1 rounded">On-Site</span> <span
+                                class="text-xs bg-white/5 text-white/60 px-2 py-1 rounded">Installation</span>
+                        </div>
+                        <div
+                            class="mt-5 text-amber-400 text-sm font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
+                            Get Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="service-card bg-white/5 border border-white/10 rounded-xl p-7 hover:bg-white/10 group cursor-pointer"
+                        onclick="openQuoteModal()">
+                        <div
+                            class="w-14 h-14 bg-teal-500/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-teal-500/20 transition">
+                            <i data-lucide="cog" class="w-7 h-7 text-teal-400"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-lg">Equipment Manufacturing</h3>
+                        <p class="mt-3 text-white/50 text-sm leading-relaxed">Custom industrial equipment design and
+                            manufacturing for process industries.</p>
+                        <div class="mt-4 flex flex-wrap gap-2"><span
+                                class="text-xs bg-white/5 text-white/60 px-2 py-1 rounded">Custom Design</span> <span
+                                class="text-xs bg-white/5 text-white/60 px-2 py-1 rounded">Process Equipment</span>
+                        </div>
+                        <div
+                            class="mt-5 text-amber-400 text-sm font-medium flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
+                            Get Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Manufacturing Process -->
+        <section id="process" class="py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16"><span
+                        class="text-amber-500 font-semibold text-sm uppercase tracking-wider">Our Process</span>
+                    <h2 class="mt-3 text-3xl lg:text-4xl font-bold text-navy-700">How We Deliver Excellence</h2>
+                    <p class="mt-4 text-steel-400 max-w-2xl mx-auto">A systematic approach ensuring quality at every
+                        stage, from initial consultation to final delivery.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="relative group">
+                        <div
+                            class="absolute -top-3 -left-3 w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center text-white font-bold text-sm font-mono shadow-lg">
+                            01
+                        </div>
+                        <div
+                            class="bg-steel-50 rounded-xl p-7 pt-10 border border-steel-100 group-hover:border-amber-200 transition">
+                            <i data-lucide="clipboard-list" class="w-8 h-8 text-navy-600 mb-4"></i>
+                            <h3 class="font-bold text-navy-700">Requirement Collection</h3>
+                            <p class="mt-2 text-steel-400 text-sm">Detailed understanding of specifications, materials,
+                                quantities, and delivery expectations.</p>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <div
+                            class="absolute -top-3 -left-3 w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center text-white font-bold text-sm font-mono shadow-lg">
+                            02
+                        </div>
+                        <div
+                            class="bg-steel-50 rounded-xl p-7 pt-10 border border-steel-100 group-hover:border-amber-200 transition">
+                            <i data-lucide="search" class="w-8 h-8 text-navy-600 mb-4"></i>
+                            <h3 class="font-bold text-navy-700">Technical Evaluation</h3>
+                            <p class="mt-2 text-steel-400 text-sm">Engineering review of feasibility, material
+                                selection, and manufacturing methodology.</p>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <div
+                            class="absolute -top-3 -left-3 w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center text-white font-bold text-sm font-mono shadow-lg">
+                            03
+                        </div>
+                        <div
+                            class="bg-steel-50 rounded-xl p-7 pt-10 border border-steel-100 group-hover:border-amber-200 transition">
+                            <i data-lucide="package" class="w-8 h-8 text-navy-600 mb-4"></i>
+                            <h3 class="font-bold text-navy-700">Material Planning</h3>
+                            <p class="mt-2 text-steel-400 text-sm">Sourcing quality raw materials with traceability and
+                                compliance documentation.</p>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <div
+                            class="absolute -top-3 -left-3 w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center text-white font-bold text-sm font-mono shadow-lg">
+                            04
+                        </div>
+                        <div
+                            class="bg-steel-50 rounded-xl p-7 pt-10 border border-steel-100 group-hover:border-amber-200 transition">
+                            <i data-lucide="hammer" class="w-8 h-8 text-navy-600 mb-4"></i>
+                            <h3 class="font-bold text-navy-700">Fabrication</h3>
+                            <p class="mt-2 text-steel-400 text-sm">Precision manufacturing using advanced machinery with
+                                in-process quality checks.</p>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <div
+                            class="absolute -top-3 -left-3 w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center text-white font-bold text-sm font-mono shadow-lg">
+                            05
+                        </div>
+                        <div
+                            class="bg-steel-50 rounded-xl p-7 pt-10 border border-steel-100 group-hover:border-amber-200 transition">
+                            <i data-lucide="check-circle" class="w-8 h-8 text-navy-600 mb-4"></i>
+                            <h3 class="font-bold text-navy-700">Quality Inspection</h3>
+                            <p class="mt-2 text-steel-400 text-sm">Rigorous testing including NDT, dimensional
+                                inspection, and certification compliance.</p>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <div
+                            class="absolute -top-3 -left-3 w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center text-white font-bold text-sm font-mono shadow-lg">
+                            06
+                        </div>
+                        <div
+                            class="bg-steel-50 rounded-xl p-7 pt-10 border border-steel-100 group-hover:border-amber-200 transition">
+                            <i data-lucide="truck" class="w-8 h-8 text-navy-600 mb-4"></i>
+                            <h3 class="font-bold text-navy-700">Delivery &amp; Support</h3>
+                            <p class="mt-2 text-steel-400 text-sm">Safe transport, on-site installation support, and
+                                post-delivery technical assistance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Industries Section -->
+        <section id="industries" class="py-20 lg:py-28 bg-steel-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16"><span
+                        class="text-amber-500 font-semibold text-sm uppercase tracking-wider">Industries Served</span>
+                    <h2 class="mt-3 text-3xl lg:text-4xl font-bold text-navy-700">Powering Diverse Industries</h2>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="service-card bg-white rounded-xl overflow-hidden border border-steel-100">
+                        <div class="h-32 bg-gradient-to-br from-navy-700 to-navy-900 flex items-center justify-center">
+                            <i data-lucide="plane" class="w-12 h-12 text-amber-400"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-navy-700 text-lg">Aviation</h3>
+                            <p class="mt-2 text-steel-400 text-sm">Precision components and ground support equipment for
+                                the aviation sector.</p>
+                        </div>
+                    </div>
+                    <div class="service-card bg-white rounded-xl overflow-hidden border border-steel-100">
+                        <div
+                            class="h-32 bg-gradient-to-br from-green-700 to-green-900 flex items-center justify-center">
+                            <i data-lucide="leaf" class="w-12 h-12 text-green-300"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-navy-700 text-lg">Sugar Industry</h3>
+                            <p class="mt-2 text-steel-400 text-sm">Mill components, juice heaters, evaporators, and
+                                structural fabrication for sugar plants.</p>
+                        </div>
+                    </div>
+                    <div class="service-card bg-white rounded-xl overflow-hidden border border-steel-100">
+                        <div
+                            class="h-32 bg-gradient-to-br from-stone-600 to-stone-800 flex items-center justify-center">
+                            <i data-lucide="factory" class="w-12 h-12 text-stone-300"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-navy-700 text-lg">Cement Industry</h3>
+                            <p class="mt-2 text-steel-400 text-sm">Kiln shells, cooler parts, structural platforms, and
+                                heavy equipment for cement plants.</p>
+                        </div>
+                    </div>
+                    <div class="service-card bg-white rounded-xl overflow-hidden border border-steel-100">
+                        <div class="h-32 bg-gradient-to-br from-blue-700 to-blue-900 flex items-center justify-center">
+                            <i data-lucide="beaker" class="w-12 h-12 text-blue-300"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-navy-700 text-lg">Chemical Industry</h3>
+                            <p class="mt-2 text-steel-400 text-sm">Reactors, heat exchangers, storage tanks, and piping
+                                systems for chemical processing.</p>
+                        </div>
+                    </div>
+                    <div class="service-card bg-white rounded-xl overflow-hidden border border-steel-100">
+                        <div
+                            class="h-32 bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center">
+                            <i data-lucide="landmark" class="w-12 h-12 text-amber-200"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-navy-700 text-lg">Infrastructure</h3>
+                            <p class="mt-2 text-steel-400 text-sm">Bridge components, structural steel, and heavy
+                                fabrication for infrastructure projects.</p>
+                        </div>
+                    </div>
+                    <div class="service-card bg-white rounded-xl overflow-hidden border border-steel-100">
+                        <div
+                            class="h-32 bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center">
+                            <i data-lucide="cog" class="w-12 h-12 text-slate-300"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-navy-700 text-lg">Manufacturing</h3>
+                            <p class="mt-2 text-steel-400 text-sm">Custom equipment, jigs, fixtures, and production line
+                                components for manufacturers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Clients Section -->
+        <section id="clients" class="py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16"><span
+                        class="text-amber-500 font-semibold text-sm uppercase tracking-wider">Our Clients</span>
+                    <h2 class="mt-3 text-3xl lg:text-4xl font-bold text-navy-700">Trusted by Leading Industrial
+                        Organizations</h2>
+                    <p class="mt-4 text-steel-400">Domestic and international presence across multiple sectors.</p>
+                </div><!-- Logo Carousel -->
+                <div class="overflow-hidden mb-12 relative">
+                    <div class="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-white to-transparent z-10">
+                    </div>
+                    <div class="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-white to-transparent z-10">
+                    </div>
+                    <div class="logo-scroll">
+                        <div class="flex items-center gap-12 px-6">
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">Hindustan Aeronautics
+                                    Ltd</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">Indian Oil
+                                    Corporation</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">Bharat Heavy
+                                    Electricals</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">Larsen &amp;
+                                    Toubro</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">Triveni
+                                    Engineering</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">Dalmia Cement</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">UltraTech Cement</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">NTPC Limited</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-12 px-6">
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">Hindustan Aeronautics
+                                    Ltd</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">Indian Oil
+                                    Corporation</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">Bharat Heavy
+                                    Electricals</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">Larsen &amp;
+                                    Toubro</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">Triveni
+                                    Engineering</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">Dalmia Cement</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">UltraTech Cement</span>
+                            </div>
+                            <div class="flex-shrink-0 bg-steel-50 rounded-lg px-6 py-4 border border-steel-100">
+                                <span class="font-bold text-navy-600 text-sm whitespace-nowrap">NTPC Limited</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="text-center p-6 bg-navy-700 rounded-xl">
+                        <div class="text-3xl font-bold text-amber-400 font-mono">
+                            50+
+                        </div>
+                        <div class="text-white/70 text-sm mt-1">
+                            Major Clients
+                        </div>
+                    </div>
+                    <div class="text-center p-6 bg-navy-700 rounded-xl">
+                        <div class="text-3xl font-bold text-amber-400 font-mono">
+                            6+
+                        </div>
+                        <div class="text-white/70 text-sm mt-1">
+                            Industries Served
+                        </div>
+                    </div>
+                    <div class="text-center p-6 bg-navy-700 rounded-xl">
+                        <div class="text-3xl font-bold text-amber-400 font-mono">
+                            Pan India
+                        </div>
+                        <div class="text-white/70 text-sm mt-1">
+                            Domestic Reach
+                        </div>
+                    </div>
+                    <div class="text-center p-6 bg-navy-700 rounded-xl">
+                        <div class="text-3xl font-bold text-amber-400 font-mono">
+                            Global
+                        </div>
+                        <div class="text-white/70 text-sm mt-1">
+                            International Presence
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- CTA Section -->
+        <section class="py-20 bg-gradient-to-r from-amber-500 to-amber-600 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <svg width="100%" height="100%">
+                    <defs>
+                        <pattern id="grid" width="40" height="40" patternunits="userSpaceOnUse">
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5" />
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+                </svg>
+            </div>
+            <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+                <h2 class="text-3xl lg:text-4xl font-bold text-white">Need Fabrication Support?</h2>
+                <p class="mt-4 text-white/80 text-lg">Let's discuss your requirements. Our engineering team is ready to
+                    help.</p>
+                <div class="mt-8 flex flex-wrap justify-center gap-4"><button onclick="openQuoteModal()"
+                        class="bg-white text-amber-600 px-8 py-3.5 rounded-lg font-bold hover:bg-amber-50 transition shadow-lg">
+                        Request Consultation </button> <button onclick="scrollTo('#contact')"
+                        class="border-2 border-white text-white px-8 py-3.5 rounded-lg font-bold hover:bg-white/10 transition">
+                        Contact Us </button>
+                </div>
+            </div>
+        </section><!-- Contact Section -->
+        <section id="contact" class="py-20 lg:py-28 bg-navy-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div><span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Get In Touch</span>
+                        <h2 class="mt-3 text-3xl lg:text-4xl font-bold text-white">Let's Build Something Together</h2>
+                        <p class="mt-4 text-white/50">Share your requirements and our team will get back to you within
+                            24 hours.</p>
+                        <div class="mt-8 space-y-5">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white/5 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-amber-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white/40 text-xs">
+                                        Address
+                                    </div>
+                                    <div class="text-white text-sm">
+                                        Industrial Area, India
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white/5 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="phone" class="w-5 h-5 text-amber-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white/40 text-xs">
+                                        Phone
+                                    </div>
+                                    <div class="text-white text-sm">
+                                        Contact via website
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-white/5 rounded-lg flex items-center justify-center">
+                                    <i data-lucide="mail" class="w-5 h-5 text-amber-400"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white/40 text-xs">
+                                        Email
+                                    </div>
+                                    <div class="text-white text-sm">
+                                        info@dsengrs.com
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <form id="contact-form" class="bg-white/5 border border-white/10 rounded-2xl p-8"
+                            onsubmit="handleContactSubmit(event)">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div><label for="c-name" class="text-white/60 text-sm">Name *</label> <input id="c-name"
+                                        type="text" required
+                                        class="w-full mt-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400 transition">
+                                </div>
+                                <div><label for="c-company" class="text-white/60 text-sm">Company</label> <input
+                                        id="c-company" type="text"
+                                        class="w-full mt-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400 transition">
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4 mt-4">
+                                <div><label for="c-email" class="text-white/60 text-sm">Email *</label> <input
+                                        id="c-email" type="email" required
+                                        class="w-full mt-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400 transition">
+                                </div>
+                                <div><label for="c-phone" class="text-white/60 text-sm">Phone</label> <input
+                                        id="c-phone" type="tel"
+                                        class="w-full mt-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400 transition">
+                                </div>
+                            </div>
+                            <div class="mt-4"><label for="c-industry" class="text-white/60 text-sm">Industry</label>
+                                <select id="c-industry"
+                                    class="w-full mt-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400 transition">
+                                    <option value="" class="bg-navy-800">Select Industry</option>
+                                    <option value="Aviation" class="bg-navy-800">Aviation</option>
+                                    <option value="Sugar" class="bg-navy-800">Sugar</option>
+                                    <option value="Cement" class="bg-navy-800">Cement</option>
+                                    <option value="Chemical" class="bg-navy-800">Chemical</option>
+                                    <option value="Infrastructure" class="bg-navy-800">Infrastructure</option>
+                                    <option value="Manufacturing" class="bg-navy-800">Manufacturing</option>
+                                    <option value="Other" class="bg-navy-800">Other</option>
+                                </select>
+                            </div>
+                            <div class="mt-4"><label for="c-req" class="text-white/60 text-sm">Requirement *</label>
+                                <textarea id="c-req" rows="4" required
+                                    class="w-full mt-1 bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white text-sm focus:outline-none focus:border-amber-400 transition resize-none"></textarea>
+                            </div><button type="submit" id="contact-btn"
+                                class="mt-6 w-full bg-amber-500 hover:bg-amber-600 text-white py-3.5 rounded-lg font-semibold transition-all">
+                                Send Inquiry </button>
+                            <div id="contact-msg" class="mt-3 text-center text-sm hidden"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Footer -->
+        <footer class="bg-navy-900 py-12 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-8 h-8 bg-amber-500 rounded-lg flex items-center justify-center">
+                                <span class="text-white font-bold text-sm font-mono">DS</span>
+                            </div><span class="text-white font-bold">DS Engineers</span>
+                        </div>
+                        <p class="text-white/40 text-sm">Precision fabrication and engineering solutions since 1977.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-semibold mb-4">Services</h4>
+                        <div class="space-y-2 text-sm text-white/40">
+                            <div>
+                                Heavy Fabrication
+                            </div>
+                            <div>
+                                Precision Fabrication
+                            </div>
+                            <div>
+                                Aluminium Fabrication
+                            </div>
+                            <div>
+                                Structural Fabrication
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-semibold mb-4">Industries</h4>
+                        <div class="space-y-2 text-sm text-white/40">
+                            <div>
+                                Aviation
+                            </div>
+                            <div>
+                                Sugar Industry
+                            </div>
+                            <div>
+                                Cement Industry
+                            </div>
+                            <div>
+                                Chemical Industry
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                        <div class="space-y-2 text-sm text-white/40"><a href="#about"
+                                class="block hover:text-amber-400 transition">About Us</a> <a href="#services"
+                                class="block hover:text-amber-400 transition">Services</a> <a href="#contact"
+                                class="block hover:text-amber-400 transition">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-10 pt-8 border-t border-white/5 text-center text-white/30 text-sm">
+                    © 2024 DS Engineers. All rights reserved.
+                </div>
+            </div>
+        </footer><!-- Sticky Quote Button (Mobile) -->
+        <div class="sticky-quote sm:hidden"><button onclick="openQuoteModal()"
+                class="bg-amber-500 text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center anim-pulse-glow">
+                <i data-lucide="file-text" class="w-6 h-6"></i> </button>
+        </div><!-- Floating Chat Widget -->
+        <div class="chat-bubble"><button onclick="toggleChat()" id="chat-toggle"
+                class="bg-navy-700 hover:bg-navy-600 text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition-all">
+                <i data-lucide="message-circle" class="w-6 h-6"></i> </button>
+            <div id="chat-panel"
+                class="hidden absolute bottom-16 right-0 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-steel-100 overflow-hidden">
+                <div class="bg-navy-700 p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center">
+                            <span class="text-white text-xs font-bold">DS</span>
+                        </div>
+                        <div>
+                            <div class="text-white text-sm font-semibold">
+                                DS Engineers Assistant
+                            </div>
+                            <div class="text-white/50 text-xs">
+                                Online • Ready to help
+                            </div>
+                        </div>
+                    </div><button onclick="toggleChat()" class="text-white/60 hover:text-white"><i data-lucide="x"
+                            class="w-5 h-5"></i></button>
+                </div>
+                <div id="chat-messages" class="p-4 h-64 overflow-y-auto space-y-3">
+                    <div class="flex gap-2">
+                        <div class="w-6 h-6 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="text-amber-600 text-[10px] font-bold">DS</span>
+                        </div>
+                        <div class="bg-steel-50 rounded-lg rounded-tl-none p-3 text-sm text-steel-600 max-w-[80%]">
+                            Welcome! I can help you with information about our fabrication services, capabilities, or
+                            guide you to request a quote. How can I assist you?
+                        </div>
+                    </div>
+                </div>
+                <div class="p-3 border-t border-steel-100">
+                    <div class="flex gap-2 mb-2 overflow-x-auto pb-1"><button
+                            onclick="chatQuickReply('What services do you offer?')"
+                            class="flex-shrink-0 text-xs bg-steel-50 hover:bg-amber-50 text-steel-600 px-3 py-1.5 rounded-full border border-steel-200 transition">Services</button>
+                        <button onclick="chatQuickReply('How do I request a quote?')"
+                            class="flex-shrink-0 text-xs bg-steel-50 hover:bg-amber-50 text-steel-600 px-3 py-1.5 rounded-full border border-steel-200 transition">Get
+                            Quote</button> <button onclick="chatQuickReply('What industries do you serve?')"
+                            class="flex-shrink-0 text-xs bg-steel-50 hover:bg-amber-50 text-steel-600 px-3 py-1.5 rounded-full border border-steel-200 transition">Industries</button>
+                    </div>
+                    <form onsubmit="handleChatSend(event)" class="flex gap-2"><input id="chat-input" type="text"
+                            placeholder="Type your question..."
+                            class="flex-1 bg-steel-50 border border-steel-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
+                        <button type="submit"
+                            class="bg-amber-500 hover:bg-amber-600 text-white w-9 h-9 rounded-lg flex items-center justify-center transition"><i
+                                data-lucide="send" class="w-4 h-4"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div><!-- Quote Modal -->
+        <div id="quote-modal" class="hidden modal-overlay" onclick="if(event.target===this)closeQuoteModal()">
+            <div class="bg-white rounded-2xl w-full max-w-lg mx-4 max-h-[90%] overflow-y-auto">
+                <div
+                    class="sticky top-0 bg-white border-b border-steel-100 p-6 flex items-center justify-between rounded-t-2xl z-10">
+                    <div>
+                        <h3 class="text-xl font-bold text-navy-700">Request a Quote</h3>
+                        <p class="text-steel-400 text-sm mt-1">Tell us about your fabrication needs</p>
+                    </div><button onclick="closeQuoteModal()" class="text-steel-400 hover:text-steel-600 p-2"><i
+                            data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+                <form id="quote-form" class="p-6 space-y-4" onsubmit="handleQuoteSubmit(event)">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="q-name" class="text-sm font-medium text-steel-600">Name *</label><input
+                                id="q-name" type="text" required
+                                class="w-full mt-1 border border-steel-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label for="q-company" class="text-sm font-medium text-steel-600">Company</label><input
+                                id="q-company" type="text"
+                                class="w-full mt-1 border border-steel-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-amber-400">
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="q-email" class="text-sm font-medium text-steel-600">Email *</label><input
+                                id="q-email" type="email" required
+                                class="w-full mt-1 border border-steel-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label for="q-phone" class="text-sm font-medium text-steel-600">Phone</label><input
+                                id="q-phone" type="tel"
+                                class="w-full mt-1 border border-steel-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-amber-400">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="q-industry" class="text-sm font-medium text-steel-600">Industry</label> <select
+                            id="q-industry"
+                            class="w-full mt-1 border border-steel-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-amber-400">
+                            <option value="">Select Industry</option>
+                            <option>Aviation</option>
+                            <option>Sugar</option>
+                            <option>Cement</option>
+                            <option>Chemical</option>
+                            <option>Infrastructure</option>
+                            <option>Manufacturing</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="q-req" class="text-sm font-medium text-steel-600">Requirement Details
+                            *</label><textarea id="q-req" rows="4" required
+                            class="w-full mt-1 border border-steel-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-amber-400 resize-none"
+                            placeholder="Describe your fabrication requirement, material, dimensions, quantity..."></textarea>
+                    </div><button type="submit" id="quote-btn"
+                        class="w-full bg-amber-500 hover:bg-amber-600 text-white py-3.5 rounded-lg font-semibold transition-all">Submit
+                        Quote Request</button>
+                    <div id="quote-msg" class="text-center text-sm hidden"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Element SDK
+        const defaultConfig = {
+            hero_headline: 'Precision Fabrication & Engineering Solutions Since 1977',
+            hero_subheadline: 'Delivering Heavy Fabrication, Precision Engineering, Aluminium Fabrication and Industrial Manufacturing Solutions Across Industries.',
+            company_tagline: 'Four decades of engineering excellence, serving industries worldwide with unmatched fabrication capabilities.',
+            background_color: '#061724',
+            surface_color: '#f7f8fa',
+            text_color: '#374151',
+            primary_action_color: '#d97706',
+            secondary_action_color: '#334e68',
+            font_family: 'Plus Jakarta Sans',
+            font_size: 16
+        };
+
+        function applyConfig(config) {
+            const h = document.getElementById('hero-headline');
+            const s = document.getElementById('hero-subheadline');
+            const t = document.getElementById('company-tagline');
+            if (h) h.textContent = config.hero_headline || defaultConfig.hero_headline;
+            if (s) s.textContent = config.hero_subheadline || defaultConfig.hero_subheadline;
+            if (t) t.textContent = config.company_tagline || defaultConfig.company_tagline;
+
+            const font = config.font_family || defaultConfig.font_family;
+            document.body.style.fontFamily = `${font}, Plus Jakarta Sans, sans-serif`;
+
+            const size = config.font_size || defaultConfig.font_size;
+            document.body.style.fontSize = size + 'px';
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange: async (config) => { applyConfig(config); },
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+                        { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+                        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+                        { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+                        { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+                    ],
+                    borderables: [],
+                    fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+                    fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ['hero_headline', config.hero_headline || defaultConfig.hero_headline],
+                    ['hero_subheadline', config.hero_subheadline || defaultConfig.hero_subheadline],
+                    ['company_tagline', config.company_tagline || defaultConfig.company_tagline]
+                ])
+            });
+        }
+
+        // Data SDK
+        let allInquiries = [];
+        let currentRecordCount = 0;
+
+        async function initDataSdk() {
+            if (!window.dataSdk) return;
+            const result = await window.dataSdk.init({
+                onDataChanged(data) {
+                    allInquiries = data;
+                    currentRecordCount = data.length;
+                }
+            });
+        }
+        initDataSdk();
+
+        // Nav scroll effect
+        const nav = document.getElementById('main-nav');
+        const appRoot = document.querySelector('.app-root');
+        appRoot.addEventListener('scroll', () => {
+            if (appRoot.scrollTop > 50) {
+                nav.classList.add('bg-navy-900/95', 'backdrop-blur-lg', 'shadow-lg');
+                nav.classList.remove('bg-transparent');
+            } else {
+                nav.classList.remove('bg-navy-900/95', 'backdrop-blur-lg', 'shadow-lg');
+                nav.classList.add('bg-transparent');
+            }
+        });
+
+        // Counter animation
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(el => {
+                const target = parseInt(el.dataset.target);
+                let current = 0;
+                const step = Math.ceil(target / 40);
+                const interval = setInterval(() => {
+                    current += step;
+                    if (current >= target) { current = target; clearInterval(interval); }
+                    el.textContent = current + '+';
+                }, 50);
+            });
+        }
+        setTimeout(animateCounters, 800);
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // Smooth scroll
+        function scrollTo(selector) {
+            const el = document.querySelector(selector);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Quote modal
+        function openQuoteModal() { document.getElementById('quote-modal').classList.remove('hidden'); }
+        function closeQuoteModal() { document.getElementById('quote-modal').classList.add('hidden'); }
+
+        // Chat
+        function toggleChat() { document.getElementById('chat-panel').classList.toggle('hidden'); }
+
+        const chatResponses = {
+            'services': 'We offer Heavy Fabrication, Precision Fabrication, Aluminium Fabrication, Structural Fabrication, Erection Services, and Industrial Equipment Manufacturing. Would you like details on any specific service?',
+            'quote': 'You can request a quote by clicking the "Request a Quote" button, or share your requirements here and I\'ll help you get started. We typically respond within 24 hours.',
+            'industries': 'We serve Aviation, Sugar, Cement, Chemical, Infrastructure, and Manufacturing industries. Our 47+ years of experience spans across all major industrial sectors.',
+            'default': 'Thank you for your interest! I can help with information about our services, capabilities, certifications, or guide you through requesting a quote. What would you like to know?'
+        };
+
+        function getResponse(msg) {
+            const lower = msg.toLowerCase();
+            if (lower.includes('service') || lower.includes('fabricat') || lower.includes('offer')) return chatResponses.services;
+            if (lower.includes('quote') || lower.includes('price') || lower.includes('cost')) return chatResponses.quote;
+            if (lower.includes('industr') || lower.includes('sector') || lower.includes('client')) return chatResponses.industries;
+            return chatResponses.default;
+        }
+
+        function addChatMessage(text, isUser) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = isUser ? 'flex gap-2 justify-end' : 'flex gap-2';
+            div.innerHTML = isUser
+                ? `<div class="bg-amber-500 rounded-lg rounded-tr-none p-3 text-sm text-white max-w-[80%]">${text}</div>`
+                : `<div class="w-6 h-6 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0"><span class="text-amber-600 text-[10px] font-bold">DS</span></div><div class="bg-steel-50 rounded-lg rounded-tl-none p-3 text-sm text-steel-600 max-w-[80%]">${text}</div>`;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function chatQuickReply(msg) {
+            addChatMessage(msg, true);
+            setTimeout(() => addChatMessage(getResponse(msg), false), 600);
+        }
+
+        function handleChatSend(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+            addChatMessage(msg, true);
+            input.value = '';
+            setTimeout(() => addChatMessage(getResponse(msg), false), 600);
+        }
+
+        // Form submissions
+        async function handleContactSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('contact-btn');
+            const msgEl = document.getElementById('contact-msg');
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+
+            const data = {
+                name: document.getElementById('c-name').value,
+                company: document.getElementById('c-company').value || '',
+                email: document.getElementById('c-email').value,
+                phone: document.getElementById('c-phone').value || '',
+                industry: document.getElementById('c-industry').value || '',
+                requirement: document.getElementById('c-req').value,
+                type: 'contact',
+                created_at: new Date().toISOString()
+            };
+
+            if (window.dataSdk && currentRecordCount < 999) {
+                const result = await window.dataSdk.create(data);
+                if (result.isOk) {
+                    msgEl.textContent = '✓ Inquiry sent successfully! We\'ll respond within 24 hours.';
+                    msgEl.className = 'mt-3 text-center text-sm text-green-400';
+                    msgEl.classList.remove('hidden');
+                    e.target.reset();
+                } else {
+                    msgEl.textContent = 'Something went wrong. Please try again.';
+                    msgEl.className = 'mt-3 text-center text-sm text-red-400';
+                    msgEl.classList.remove('hidden');
+                }
+            } else {
+                msgEl.textContent = '✓ Thank you! Your inquiry has been received.';
+                msgEl.className = 'mt-3 text-center text-sm text-green-400';
+                msgEl.classList.remove('hidden');
+                e.target.reset();
+            }
+
+            btn.disabled = false;
+            btn.textContent = 'Send Inquiry';
+        }
+
+        async function handleQuoteSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('quote-btn');
+            const msgEl = document.getElementById('quote-msg');
+            btn.disabled = true;
+            btn.textContent = 'Submitting...';
+
+            const data = {
+                name: document.getElementById('q-name').value,
+                company: document.getElementById('q-company').value || '',
+                email: document.getElementById('q-email').value,
+                phone: document.getElementById('q-phone').value || '',
+                industry: document.getElementById('q-industry').value || '',
+                requirement: document.getElementById('q-req').value,
+                type: 'quote',
+                created_at: new Date().toISOString()
+            };
+
+            if (window.dataSdk && currentRecordCount < 999) {
+                const result = await window.dataSdk.create(data);
+                if (result.isOk) {
+                    msgEl.textContent = '✓ Quote request submitted! Our team will contact you shortly.';
+                    msgEl.className = 'mt-3 text-center text-sm text-green-600';
+                    msgEl.classList.remove('hidden');
+                    e.target.reset();
+                    setTimeout(closeQuoteModal, 2000);
+                } else {
+                    msgEl.textContent = 'Something went wrong. Please try again.';
+                    msgEl.className = 'mt-3 text-center text-sm text-red-600';
+                    msgEl.classList.remove('hidden');
+                }
+            } else {
+                msgEl.textContent = '✓ Quote request received! We\'ll be in touch.';
+                msgEl.className = 'mt-3 text-center text-sm text-green-600';
+                msgEl.classList.remove('hidden');
+                e.target.reset();
+                setTimeout(closeQuoteModal, 2000);
+            }
+
+            btn.disabled = false;
+            btn.textContent = 'Submit Quote Request';
+        }
+
+        // Smart popup after 30s on page
+        setTimeout(() => {
+            if (!document.getElementById('smart-popup')) {
+                const popup = document.createElement('div');
+                popup.id = 'smart-popup';
+                popup.className = 'fixed bottom-24 left-4 sm:left-auto sm:right-24 bg-white rounded-xl shadow-2xl border border-steel-100 p-5 max-w-xs z-50 anim-fade-up';
+                popup.innerHTML = `
+        <button onclick="this.parentElement.remove()" class="absolute top-2 right-2 text-steel-300 hover:text-steel-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <p class="text-sm font-semibold text-navy-700">Need help selecting the right fabrication solution?</p>
+        <p class="text-xs text-steel-400 mt-1">Our engineers are available to discuss your requirements.</p>
+        <button onclick="openQuoteModal();this.parentElement.remove()" class="mt-3 bg-amber-500 hover:bg-amber-600 text-white text-xs px-4 py-2 rounded-lg font-medium transition">Get Expert Help</button>
+      `;
+                document.querySelector('.app-root').appendChild(popup);
+                lucide.createIcons();
+            }
+        }, 30000);
+
+        // Init Lucide
+        lucide.createIcons();
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'a099b3ca5fedfc3c',t:'MTc4MTEwODQxNQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
